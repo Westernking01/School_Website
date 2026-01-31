@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | BrightFuture School</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#facc15',
+                        accent: '#3b82f6',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(30,64,175,0.5)' },
+                            '70%': { boxShadow: '0 0 30px 15px rgba(30,64,175,0)' }
+                        },
+                        subtleFloat: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        }
+                    },
+                    animation: {
+                        fadeInUp: 'fadeInUp 1s ease-out forwards',
+                        pulseGlow: 'pulseGlow 2.5s ease-in-out infinite',
+                        subtleFloat: 'subtleFloat 7s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .animate-fadeInUp { animation: fadeInUp 1s ease-out forwards; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-600 { animation-delay: 0.6s; }
+
+        /* Floating label effect */
+        .floating-label input:focus + label,
+        .floating-label input:not(:placeholder-shown) + label {
+            @apply -translate-y-10 scale-90 text-primary font-medium;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- ================= HEADER ================= -->
+    <header class="bg-white shadow-xl sticky top-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+            <h1 class="text-3xl font-extrabold text-primary tracking-wide">BrightFuture School</h1>
+            
+            <nav class="hidden md:flex flex-1 justify-center space-x-12 font-semibold text-lg tracking-wide">
+                <a href="index.html" class="hover:text-primary relative group">
+                    Home
+                    <span class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                </a>
+                <a href="about.html" class="hover:text-primary relative group">
+                    About Us
+                    <span class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                </a>
+                <a href="contact.html" class="text-primary relative group">
+                    Contact Us
+                    <span class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-100 transition-transform duration-300"></span>
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="md:hidden text-primary text-4xl focus:outline-none transition-transform duration-300 hover:rotate-90">
+                ☰
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-2xl max-h-0 overflow-hidden transition-all duration-500">
+            <nav class="flex flex-col items-center py-10 space-y-8 text-2xl font-medium">
+                <a href="index.html" class="hover:text-primary transition">Home</a>
+                <a href="about.html" class="hover:text-primary transition">About Us</a>
+                <a href="contact.html" class="text-primary">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="relative min-h-[70vh] flex items-center bg-gray-900 text-white overflow-hidden">
+        <div class="absolute inset-0">
+            <img
+                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600"
+                alt="School building welcome"
+                class="w-full h-full object-cover opacity-35 scale-105 transition-transform duration-[12000ms] hover:scale-110"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-primary/50 via-gray-900/70 to-gray-900/90"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6 text-center z-10">
+            <h2 class="text-5xl md:text-7xl font-extrabold leading-tight drop-shadow-2xl animate-subtleFloat">
+                Get in Touch
+            </h2>
+            <p class="mt-6 text-xl md:text-3xl max-w-4xl mx-auto font-light opacity-90 animate-fadeInUp delay-400">
+                We're here to help — reach out with any questions about admissions, programs, or our community.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+            <!-- Contact Information -->
+            <div class="space-y-10">
+                <div class="opacity-0 translate-y-10 transition-all duration-1000 animate-fadeInUp">
+                    <h3 class="text-4xl md:text-5xl font-bold text-primary mb-6">Let's Connect</h3>
+                    <p class="text-xl text-gray-700 leading-relaxed">
+                        Our team is ready to assist you with admissions, inquiries, tours, and more.
+                    </p>
+                </div>
+
+                <div class="grid gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-3xl shadow-xl hover:shadow-2xl hover:-translate-y-3 transition duration-500 transform opacity-0 translate-y-10 animate-fadeInUp delay-200">
+                        <div class="flex items-center gap-5">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-3xl">
+                                📍
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary">Our Address</h4>
+                                <p class="text-gray-700 mt-1">123 Education Avenue, Ado-Ekiti, Ekiti State, Nigeria</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-3xl shadow-xl hover:shadow-2xl hover:-translate-y-3 transition duration-500 transform opacity-0 translate-y-10 animate-fadeInUp delay-400">
+                        <div class="flex items-center gap-5">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-3xl">
+                                ✉️
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary">Email Us</h4>
+                                <p class="text-gray-700 mt-1">info@brightfutureschool.com</p>
+                                <p class="text-gray-600 text-sm mt-1">We usually respond within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-3xl shadow-xl hover:shadow-2xl hover:-translate-y-3 transition duration-500 transform opacity-0 translate-y-10 animate-fadeInUp delay-600">
+                        <div class="flex items-center gap-5">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-3xl">
+                                📞
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary">Call Us</h4>
+                                <p class="text-gray-700 mt-1">+234 800 000 0000</p>
+                                <p class="text-gray-600 text-sm mt-1">Mon – Fri: 8:00 AM – 4:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-white p-10 md:p-12 rounded-3xl shadow-2xl border border-gray-100 opacity-0 translate-y-10 transition-all duration-1000 animate-fadeInUp delay-400">
+                <h4 class="text-3xl font-bold text-primary mb-8">Send Us a Message</h4>
+
+                <form class="space-y-8">
+                    <!-- Name -->
+                    <div class="floating-label relative">
+                        <input type="text" id="name" placeholder=" " required
+                            class="w-full px-5 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 peer">
+                        <label for="name" class="absolute left-5 top-4 text-gray-500 transition-all duration-300 pointer-events-none peer-focus:text-primary peer-focus:-translate-y-10 peer-focus:scale-90 peer-not-placeholder-shown:-translate-y-10 peer-not-placeholder-shown:scale-90 bg-white px-1">
+                            Full Name
+                        </label>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="floating-label relative">
+                        <input type="email" id="email" placeholder=" " required
+                            class="w-full px-5 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 peer">
+                        <label for="email" class="absolute left-5 top-4 text-gray-500 transition-all duration-300 pointer-events-none peer-focus:text-primary peer-focus:-translate-y-10 peer-focus:scale-90 peer-not-placeholder-shown:-translate-y-10 peer-not-placeholder-shown:scale-90 bg-white px-1">
+                            Email Address
+                        </label>
+                    </div>
+
+                    <!-- Subject -->
+                    <div class="floating-label relative">
+                        <input type="text" id="subject" placeholder=" " required
+                            class="w-full px-5 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 peer">
+                        <label for="subject" class="absolute left-5 top-4 text-gray-500 transition-all duration-300 pointer-events-none peer-focus:text-primary peer-focus:-translate-y-10 peer-focus:scale-90 peer-not-placeholder-shown:-translate-y-10 peer-not-placeholder-shown:scale-90 bg-white px-1">
+                            Subject
+                        </label>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="relative">
+                        <textarea id="message" rows="5" placeholder="Your message..." required
+                            class="w-full px-5 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-primary to-accent text-white py-5 px-8 rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 transform animate-pulseGlow">
+                        Send Message →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GOOGLE MAP ================= -->
+    <section class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-10 opacity-0 translate-y-10 transition-all duration-1000 animate-fadeInUp">
+            <h3 class="text-3xl font-bold text-primary mb-4">Find Us Here</h3>
+            <p class="text-gray-600 text-lg">We'd be delighted to welcome you for a visit!</p>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl shadow-2xl mx-6 lg:mx-auto max-w-5xl opacity-0 translate-y-10 transition-all duration-1000 animate-fadeInUp delay-400">
+            <iframe
+                class="w-full h-[500px] border-0"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.398!2d5.217!3d7.623!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMzcnMjIuOCJOIDXCsDEzJzAxLjIiRQ!5e0!3m2!1sen!2sng!4v1690000000000"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-gray-900 text-gray-300 py-16">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-lg">© 2026 BrightFuture School. All Rights Reserved.</p>
+            <p class="mt-3 text-gray-500">Empowering minds • Building character • Shaping futures</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('mobile-menu');
+        toggle.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('max-h-screen');
+            toggle.classList.toggle('rotate-90');
+        });
+    </script>
+
+</body>
+</html>

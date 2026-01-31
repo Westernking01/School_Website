@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightFuture School | Home</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Custom Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#facc15',
+                        accent: '#3b82f6',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        subtleFloat: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(30, 64, 175, 0.7)' },
+                            '50%': { boxShadow: '0 0 20px 10px rgba(30, 64, 175, 0)' }
+                        },
+                        spinSlow: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' }
+                        }
+                    },
+                    animation: {
+                        fadeInUp: 'fadeInUp 1s ease-out forwards',
+                        subtleFloat: 'subtleFloat 6s ease-in-out infinite',
+                        pulseGlow: 'pulseGlow 2s ease-in-out infinite',
+                        spinSlow: 'spinSlow 20s linear infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Delay animations per section */
+        .animate-fadeInUp { animation: fadeInUp 1s ease-out forwards; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-600 { animation-delay: 0.6s; }
+        /* Parallax effect for hero */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- ================= HEADER / NAVBAR ================= -->
+    <header class="bg-white shadow-xl sticky top-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+            <h1 class="text-3xl font-extrabold text-primary tracking-wide">BrightFuture School</h1>
+            
+            <!-- Desktop Nav - Centered -->
+            <nav class="hidden md:flex flex-1 justify-center space-x-12 font-semibold text-xl tracking-wide">
+                <a href="#" class="text-primary relative group">
+                    Home
+                    <span class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                </a>
+                <a href="about.html" class="hover:text-primary relative group">
+                    About Us
+                    <span class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                </a>
+                <a href="contact.html" class="hover:text-primary relative group">
+                    Contact Us
+                    <span class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                </a>
+            </nav>
+
+            <!-- Mobile Hamburger -->
+            <button id="menu-toggle" class="md:hidden text-primary text-4xl focus:outline-none transition-transform duration-300 hover:rotate-90">
+                ☰
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-2xl overflow-hidden transition-all duration-500 max-h-0">
+            <nav class="flex flex-col items-center py-10 space-y-8 text-2xl font-medium">
+                <a href="#" class="text-primary hover:scale-105 transition">Home</a>
+                <a href="about.html" class="hover:text-primary hover:scale-105 transition">About Us</a>
+                <a href="contact.html" class="hover:text-primary hover:scale-105 transition">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative min-h-screen flex items-center bg-gray-900 text-white overflow-hidden parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1');">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary/30 via-gray-900/70 to-gray-900/90 animate-pulseGlow"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 text-center z-10">
+            <h2 class="text-6xl md:text-8xl font-extrabold leading-tight drop-shadow-2xl animate-subtleFloat">
+                Shaping Minds,<br>Building Futures
+            </h2>
+            <p class="mt-8 text-2xl md:text-3xl max-w-5xl mx-auto font-light opacity-90 animate-fadeInUp delay-400">
+                At BrightFuture School, we are dedicated to fostering academic excellence, character development, 
+                and lifelong success in a supportive and innovative environment.
+            </p>
+            <div class="mt-16 flex flex-col sm:flex-row justify-center gap-8">
+                <a href="#" class="bg-secondary text-gray-900 px-12 py-6 rounded-full font-bold text-xl shadow-2xl hover:bg-yellow-300 hover:scale-110 transition duration-500 transform animate-pulseGlow">
+                    Learn More
+                </a>
+                <a href="contact.html" class="border-2 border-white px-12 py-6 rounded-full font-bold text-xl hover:bg-white hover:text-primary transition duration-500 transform hover:scale-110 animate-pulseGlow">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT PREVIEW ================= -->
+    <section class="py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
+            <div class="relative">
+                <img
+                    src="https://images.unsplash.com/photo-1588072432836-e10032774350"
+                    alt="Students Engaged in Learning"
+                    class="rounded-3xl shadow-2xl transform hover:scale-105 transition duration-700"
+                >
+                <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-secondary/20 rounded-full animate-spinSlow blur-xl opacity-50"></div>
+            </div>
+            <div class="opacity-0 translate-y-10 transition-all duration-1000 animate-fadeInUp delay-200">
+                <h3 class="text-5xl font-bold text-primary mb-6">About Our Institution</h3>
+                <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                    Established with a commitment to excellence, BrightFuture School provides a nurturing and dynamic learning environment 
+                    where students develop intellectually, socially, and ethically.
+                </p>
+                <p class="text-xl text-gray-700 leading-relaxed mb-8">
+                    Our dedicated faculty, cutting-edge facilities, and student-centric pedagogy ensure a superior educational experience 
+                    tailored to individual growth and achievement.
+                </p>
+                <a href="contact.html" class="inline-block text-primary font-bold text-xl hover:underline flex items-center gap-3 transition hover:translate-x-2">
+                    Explore More →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROGRAMS SECTION ================= -->
+    <section class="py-28 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-5xl font-bold text-primary animate-fadeInUp mb-8">Our Comprehensive Academic Programs</h3>
+            <p class="text-2xl text-gray-600 max-w-4xl mx-auto animate-fadeInUp delay-200 mb-16">
+                Tailored curricula designed to meet contemporary educational standards and foster holistic development.
+            </p>
+
+            <div class="grid gap-12 md:grid-cols-3">
+                <div class="bg-white p-12 rounded-3xl shadow-2xl hover:shadow-[0_20px_50px_rgba(30,64,175,0.2)] hover:-translate-y-6 transition duration-500 transform opacity-0 translate-y-10 animate-fadeInUp delay-200 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full -translate-x-1/2 -translate-y-1/2 animate-pulseGlow"></div>
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b" class="rounded-2xl mb-8 mx-auto w-3/4 shadow-md" alt="Primary Education Classroom">
+                    <h4 class="text-3xl font-bold text-primary mb-4">Primary Education</h4>
+                    <p class="text-lg text-gray-700">
+                        Establishing robust foundations in core subjects, creativity, and ethical values for young learners.
+                    </p>
+                </div>
+                <div class="bg-white p-12 rounded-3xl shadow-2xl hover:shadow-[0_20px_50px_rgba(30,64,175,0.2)] hover:-translate-y-6 transition duration-500 transform opacity-0 translate-y-10 animate-fadeInUp delay-400 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full -translate-x-1/2 -translate-y-1/2 animate-pulseGlow"></div>
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b" class="rounded-2xl mb-8 mx-auto w-3/4 shadow-md" alt="Secondary Education Students">
+                    <h4 class="text-3xl font-bold text-primary mb-4">Secondary Education</h4>
+                    <p class="text-lg text-gray-700">
+                        Advanced coursework emphasizing critical thinking, innovation, and preparation for higher education.
+                    </p>
+                </div>
+                <div class="bg-white p-12 rounded-3xl shadow-2xl hover:shadow-[0_20px_50px_rgba(30,64,175,0.2)] hover:-translate-y-6 transition duration-500 transform opacity-0 translate-y-10 animate-fadeInUp delay-600 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full -translate-x-1/2 -translate-y-1/2 animate-pulseGlow"></div>
+                    <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0" class="rounded-2xl mb-8 mx-auto w-3/4 shadow-md" alt="Skill Development Workshop">
+                    <h4 class="text-3xl font-bold text-primary mb-4">Skill Development</h4>
+                    <p class="text-lg text-gray-700">
+                        Practical training in leadership, technology, and essential life skills for real-world application.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE US ================= -->
+    <section class="py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-16 text-center">
+            <div class="opacity-0 translate-y-10 transition-all duration-1000 animate-fadeInUp delay-200">
+                <h4 class="text-7xl font-extrabold text-primary mb-4 animate-pulse">20+</h4>
+                <p class="text-2xl text-gray-700 font-semibold">Qualified Educators</p>
+            </div>
+            <div class="opacity-0 translate-y-10 transition-all duration-1000 animate-fadeInUp delay-300">
+                <h4 class="text-7xl font-extrabold text-primary mb-4 animate-pulse">1,200+</h4>
+                <p class="text-2xl text-gray-700 font-semibold">Satisfied Students</p>
+            </div>
+            <div class="opacity-0 translate-y-10 transition-all duration-1000 animate-fadeInUp delay-400">
+                <h4 class="text-7xl font-extrabold text-primary mb-4 animate-pulse">98%</h4>
+                <p class="text-2xl text-gray-700 font-semibold">Achievement Rate</p>
+            </div>
+            <div class="opacity-0 translate-y-10 transition-all duration-1000 animate-fadeInUp delay-500">
+                <h4 class="text-7xl font-extrabold text-primary mb-4 animate-pulse">15+</h4>
+                <p class="text-2xl text-gray-700 font-semibold">Years of Distinction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GALLERY SECTION (New - Added Images) ================= -->
+    <section class="py-28 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-5xl font-bold text-primary animate-fadeInUp mb-8">Campus Life Gallery</h3>
+            <p class="text-2xl text-gray-600 max-w-4xl mx-auto animate-fadeInUp delay-200 mb-16">
+                Glimpses into our vibrant school community and facilities.
+            </p>
+            <div class="grid gap-8 md:grid-cols-3">
+                <img src="https://images.unsplash.com/photo-1570549717489-03ba37b9d39e" alt="School Campus Overview" class="rounded-3xl shadow-2xl hover:scale-105 transition duration-700">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655" alt="Students in Library" class="rounded-3xl shadow-2xl hover:scale-105 transition duration-700">
+                <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336" alt="Sports Activities" class="rounded-3xl shadow-2xl hover:scale-105 transition duration-700">
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA SECTION ================= -->
+    <section class="py-28 bg-gradient-to-br from-primary to-accent text-white text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.1)_0%,transparent_50%)] animate-spinSlow"></div>
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <h3 class="text-5xl md:text-7xl font-bold mb-8 animate-fadeInUp">
+                Empower Your Child's Future Today
+            </h3>
+            <p class="text-2xl max-w-4xl mx-auto mb-12 animate-fadeInUp delay-200">
+                Enroll at BrightFuture School for an education rooted in knowledge, discipline, and innovation.
+            </p>
+            <a href="#" class="inline-block bg-secondary text-gray-900 px-14 py-7 rounded-full font-bold text-2xl shadow-2xl hover:bg-yellow-300 hover:scale-110 transition duration-500 transform animate-pulseGlow">
+                Contact Admissions
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-gray-900 text-gray-300 py-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-16">
+            <div>
+                <h4 class="text-3xl font-bold text-white mb-6">BrightFuture School</h4>
+                <p class="text-lg leading-relaxed">
+                    Committed to delivering exceptional education and fostering strong moral foundations for tomorrow's leaders.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-2xl font-bold text-white mb-6">Quick Links</h4>
+                <ul class="space-y-4 text-lg">
+                    <li><a href="#" class="hover:text-secondary transition duration-300">Home</a></li>
+                    <li><a href="about.html" class="hover:text-secondary transition duration-300">About Us</a></li>
+                    <li><a href="contact.html" class="hover:text-secondary transition duration-300">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-2xl font-bold text-white mb-6">Contact Information</h4>
+                <p class="text-lg mb-2">Email: info@brightfutureschool.com</p>
+                <p class="text-lg mb-2">Phone: +234 800 000 0000</p>
+                <p class="text-lg">Address: 123 Education Lane, Lagos, Nigeria</p>
+            </div>
+        </div>
+        <div class="text-center mt-16 text-base text-gray-500 border-t border-gray-700 pt-8">
+            © 2026 BrightFuture School. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Enhanced Hamburger Toggle Script -->
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('mobile-menu');
+        toggle.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('max-h-screen');
+            toggle.classList.toggle('rotate-90');
+        });
+    </script>
+
+</body>
+</html>
